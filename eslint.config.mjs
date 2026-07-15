@@ -1,18 +1,34 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import tailwind from "eslint-plugin-tailwindcss";
+import prettier from "eslint-config-prettier/flat";
 
 const eslintConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-  ]),
+    ...nextVitals,
+    ...nextTs,
+    {
+        extends: [tailwind.configs.recommended],
+        settings: {
+            tailwindcss: {
+                cssConfigPath: "./app/globals.css",
+            },
+        },
+        rules: {
+            // Prettier (prettier-plugin-tailwindcss) owns class ordering.
+            "tailwindcss/classnames-order": "off",
+        },
+    },
+    // Must stay last: turns off ESLint formatting rules that conflict with Prettier.
+    prettier,
+    // Override default ignores of eslint-config-next.
+    globalIgnores([
+        // Default ignores of eslint-config-next:
+        ".next/**",
+        "out/**",
+        "build/**",
+        "next-env.d.ts",
+    ]),
 ]);
 
 export default eslintConfig;
