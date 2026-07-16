@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Logo from "./logo";
 
 export default function Footer() {
@@ -7,13 +8,13 @@ export default function Footer() {
                 <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
                     <Logo variant="light" />
                     <div className="flex gap-6 text-sm">
-                        <a href="#" className="hover:underline">
+                        <Link href="/privacy-policy" className="hover:underline">
                             Privacy Policy
-                        </a>
+                        </Link>
                         <span aria-hidden="true">|</span>
-                        <a href="#" className="hover:underline">
+                        <Link href="/cookie-policy" className="hover:underline">
                             Cookie Policy
-                        </a>
+                        </Link>
                     </div>
                 </div>
                 <div className="border-t border-cream/20 pt-6 text-sm">

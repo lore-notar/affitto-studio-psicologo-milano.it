@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "../components/header";
 import Footer from "../components/footer";
+import { siteConfig } from "../config";
+
+import ContattiContent from "@/content/contatti.mdx";
 
 export const metadata: Metadata = {
     title: "Contatti | Corso Lodi - Studi per psicologi a Milano",
@@ -19,14 +22,23 @@ export default function ContattiPage() {
                     <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
                         {/* Contatti Info & Mappa */}
                         <div className="flex flex-col justify-center gap-10">
-                            <div className="flex flex-col gap-6">
-                                <h1 className="font-serif text-4xl text-forest sm:text-5xl">
-                                    Contattaci per informazioni o visite
-                                </h1>
-                                <p className="text-lg leading-relaxed text-stone">
-                                    Siamo a tua disposizione per mostrarti gli studi, fornirti maggiori dettagli sulle disponibilità e sulle modalità di condivisione dello spazio.
-                                </p>
-                            </div>
+                            <ContattiContent
+                                components={{
+                                    h1: ({ children }) => (
+                                        <h1 className="font-serif text-4xl text-forest sm:text-5xl mb-6">
+                                            {children}
+                                        </h1>
+                                    ),
+                                    p: ({ children }) => (
+                                        <p className="text-lg leading-relaxed text-stone mb-6">
+                                            {children}
+                                        </p>
+                                    ),
+                                    // Hide the MDX list items in the main text container since they are styled separately below
+                                    ul: () => null,
+                                    li: () => null,
+                                }}
+                            />
 
                             <div className="flex flex-col gap-6 text-stone">
                                 <div className="flex items-center gap-4">
@@ -84,11 +96,16 @@ export default function ContattiPage() {
                             </div>
 
                             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-stone/10">
-                                <Image
-                                    src="/images/map-corso-lodi.jpg"
-                                    alt="Mappa posizione studio Corso Lodi Milano"
-                                    fill
-                                    className="object-cover"
+                                <iframe
+                                    src={siteConfig.maps.embedUrl}
+                                    width="100%"
+                                    height="100%"
+                                    style={{ border: 0 }}
+                                    allowFullScreen
+                                    loading="lazy"
+                                    referrerPolicy="no-referrer-when-downgrade"
+                                    title="Mappa della posizione dello studio in Corso Lodi, Milano"
+                                    className="absolute inset-0 h-full w-full"
                                 />
                             </div>
                         </div>
