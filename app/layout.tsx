@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
+import Script from "next/script";
+import { siteConfig } from "./config";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -18,9 +20,28 @@ export default function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const gaId = siteConfig.analytics.googleAnalyticsId;
+    const isGaEnabled = gaId && gaId !== "G-XXXXXXXXXX";
+
     return (
         <html lang="it" className={`${montserrat.variable}`}>
             <body className="flex min-h-full flex-col bg-cream font-sans text-stone antialiased">
+                {isGaEnabled && (
+                    <>
+                        <Script
+                            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+                            strategy="afterInteractive"
+                        />
+                        <Script id="google-analytics" strategy="afterInteractive">
+                            {`
+                                window.dataLayer = window.dataLayer || [];
+                                function gtag(){dataLayer.push(arguments);}
+                                gtag('js', new Date());
+                                gtag('config', '${gaId}');
+                            `}
+                        </Script>
+                    </>
+                )}
                 {children}
             </body>
         </html>

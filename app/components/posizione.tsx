@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { siteConfig } from "../config";
 
 const HIGHLIGHTS = [
     "A poche fermate dal Duomo",
@@ -43,12 +44,16 @@ export default function Posizione() {
                     </ul>
                 </div>
                 <div className="relative aspect-4/3 w-full overflow-hidden rounded-3xl">
-                    <Image
-                        src="/images/map-corso-lodi.jpg"
-                        alt="Mappa della posizione dello studio in Corso Lodi, Milano"
-                        fill
-                        className="object-cover"
-                        sizes="(min-width: 1024px) 50vw, 100vw"
+                    <iframe
+                        src={siteConfig.maps.embedUrl}
+                        width="100%"
+                        height="100%"
+                        style={{ border: 0 }}
+                        allowFullScreen
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        title="Mappa della posizione dello studio in Corso Lodi, Milano"
+                        className="absolute inset-0 h-full w-full"
                     />
                 </div>
             </div>
