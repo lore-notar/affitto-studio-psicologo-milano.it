@@ -27,9 +27,10 @@ export default function Header() {
                 </nav>
                 <Link
                     href="/contatti"
-                    className="flex shrink-0 items-center gap-2 rounded-[10px] bg-sage px-6 py-3 text-sm font-bold tracking-wide text-white transition-colors hover:bg-forest"
+                    className="flex shrink-0 items-center gap-1.5 sm:gap-2 rounded-[10px] bg-sage px-4 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-bold tracking-wide text-white transition-colors hover:bg-forest"
                 >
-                    CONTATTACI
+                    <span className="hidden sm:inline">CONTATTACI</span>
+                    <span className="inline sm:hidden">CONTATTI</span>
                     <span aria-hidden="true">→</span>
                 </Link>
             </div>
