@@ -1,6 +1,3 @@
-// TODO: Figma tool-call quota ran out before this section's real content
-// could be fetched (node 21485:25138, a 3-column strip between the hero and
-// "Gli spazi"). Placeholder copy below should be replaced once available.
 const HIGHLIGHTS = [
     "Studi arredati e pronti all’uso",
     "Posizione centrale e ben collegata",
@@ -9,15 +6,17 @@ const HIGHLIGHTS = [
 
 export default function HighlightsStrip() {
     return (
-        <section className="border-y border-stone/10 bg-white">
-            <div className="mx-auto grid max-w-360 grid-cols-1 gap-8 px-6 py-10 text-center sm:grid-cols-3 sm:px-10">
-                {HIGHLIGHTS.map((item) => (
-                    <p
-                        key={item}
-                        className="text-lg font-medium text-forest"
+        <section className="border-y border-stone/10 bg-white py-10">
+            <div className="mx-auto flex max-w-360 flex-col justify-between divide-y divide-stone/10 md:flex-row md:divide-y-0 md:divide-x">
+                {HIGHLIGHTS.map((item, idx) => (
+                    <div
+                        key={idx}
+                        className="flex flex-1 items-center justify-center py-6 text-center px-4 md:py-0"
                     >
-                        {item}
-                    </p>
+                        <p className="text-xl font-medium text-forest">
+                            {item}
+                        </p>
+                    </div>
                 ))}
             </div>
         </section>

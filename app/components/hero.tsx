@@ -33,8 +33,8 @@ export default function Hero() {
                     </div>
                     <div className="flex flex-wrap gap-4">
                         <Link
-                            href="#contatti"
-                            className="flex items-center gap-2 rounded-full bg-sage px-7 py-4 font-semibold text-cream transition-colors hover:bg-forest"
+                            href="/contatti"
+                            className="flex items-center gap-2 rounded-[10px] bg-sage px-7 py-4 font-semibold text-cream transition-colors hover:bg-forest"
                         >
                             Richiedi informazioni
                             <span aria-hidden="true">→</span>
@@ -43,7 +43,7 @@ export default function Hero() {
                             href="https://wa.me/390000000000"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-2 rounded-full border border-sage px-7 py-4 font-semibold text-sage transition-colors hover:bg-sage/10"
+                            className="flex items-center gap-2 rounded-[10px] border border-sage px-7 py-4 font-semibold text-sage transition-colors hover:bg-sage/10"
                         >
                             <Image
                                 src="/icons/whatsapp.svg"

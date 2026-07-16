@@ -1,18 +1,23 @@
+import Image from "next/image";
+
 const SPACES = [
     {
         title: "Sala d’attesa",
         description:
             "Uno spazio riservato, luminoso e curato nei dettagli, pensato per accogliere i pazienti in un clima di tranquillità.",
+        image: "/images/photo-sala-attesa.jpg",
     },
     {
         title: "Studio colloquio",
         description:
             "Un ambiente elegante e funzionale, arredato con cura e progettato per favorire ascolto, riservatezza e comfort.",
+        image: "/images/photo-studio-colloquio.jpg",
     },
     {
         title: "Finiture curate",
         description:
             "Parquet in rovere, illuminazione calda e arredi moderni per creare un ambiente professionale, accogliente e armonioso.",
+        image: "/images/photo-finiture-curate.jpg",
     },
 ];
 
@@ -37,10 +42,14 @@ export default function GliSpazi() {
                         key={space.title}
                         className="overflow-hidden rounded-2xl border border-stone/10 bg-white"
                     >
-                        <div className="relative flex aspect-[411/253] w-full items-center justify-center bg-gradient-to-br from-sage/15 to-forest/10">
-                            <span className="text-sm text-sage/60">
-                                Foto in arrivo
-                            </span>
+                        <div className="relative aspect-[411/253] w-full overflow-hidden">
+                            <Image
+                                src={space.image}
+                                alt={space.title}
+                                fill
+                                className="object-cover"
+                                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                            />
                         </div>
                         <div className="p-6 text-center">
                             <h3 className="font-serif text-2xl text-stone">

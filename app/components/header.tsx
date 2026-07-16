@@ -26,8 +26,8 @@ export default function Header() {
                     ))}
                 </nav>
                 <Link
-                    href="#contatti"
-                    className="flex shrink-0 items-center gap-2 rounded-full bg-sage px-6 py-3 text-sm font-bold tracking-wide text-white transition-colors hover:bg-forest"
+                    href="/contatti"
+                    className="flex shrink-0 items-center gap-2 rounded-[10px] bg-sage px-6 py-3 text-sm font-bold tracking-wide text-white transition-colors hover:bg-forest"
                 >
                     CONTATTACI
                     <span aria-hidden="true">→</span>

@@ -27,7 +27,7 @@ export default function DisponibiliCta() {
                         href="https://wa.me/390000000000"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 rounded-full border border-sage px-7 py-3.5 font-semibold text-sage transition-colors hover:bg-sage/10"
+                        className="flex items-center gap-2 rounded-[10px] border border-sage px-7 py-3.5 font-semibold text-sage transition-colors hover:bg-sage/10"
                     >
                         <Image
                             src="/icons/whatsapp.svg"

@@ -1,6 +1,5 @@
-// TODO: Figma tool-call quota ran out before this section's real content/icons
-// could be fetched (node 21485:25116, "COSA COMPRENDE"). Placeholder copy below
-// should be replaced with the actual 8 items once design context is available.
+import Image from "next/image";
+
 const ITEMS = [
     "Wi-Fi ad alta velocità",
     "Utenze incluse",
@@ -25,7 +24,13 @@ export default function CosaComprende() {
                 {ITEMS.map((item) => (
                     <div key={item} className="flex flex-col items-center gap-3">
                         <div className="flex size-14 items-center justify-center rounded-full bg-sage/10 text-sage">
-                            <span className="size-5 rounded-full border-2 border-current" />
+                            <Image
+                                src="/icons/check-icon-2.svg"
+                                alt="check"
+                                width={24}
+                                height={24}
+                                aria-hidden="true"
+                            />
                         </div>
                         <p className="text-sm text-stone-soft">{item}</p>
                     </div>
